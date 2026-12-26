@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        Can the duck enter the club?
+  5. Card 2        AND = both conditions must be true
+  6. Card 3        OR = at least one must be true
+  7. Card 4        NOT = flip true and false
+  8. Card 5        True AND false gives what?
+  9. Card 6        Logical operators combine or reverse conditions
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a logical operator? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a logical operator?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+
+    <symbol id="door" viewBox="0 0 130 240" aria-hidden="true"><rect width="130" height="240" rx="10" fill="#8f4a1c"/><rect x="11" y="11" width="108" height="229" rx="4" fill="#cf8a48"/><path d="M27 30H103V92H27ZM27 140H103V216H27Z" fill="#000" opacity=".17"/><circle cx="101" cy="118" r="8" fill="#ffd91a"/></symbol>
+    <symbol id="openDoor" viewBox="0 0 130 240" aria-hidden="true"><rect width="130" height="240" rx="10" fill="#8f4a1c"/><rect x="11" y="11" width="108" height="229" rx="4" fill="#24262d"/><path d="M11 11L45 34V240H11Z" fill="#cf8a48"/><circle cx="36" cy="134" r="6" fill="#ffd91a"/></symbol>
+    <symbol id="key" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 50H92V70M74 50V66" fill="none" stroke="#ffc247" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="50" r="18" fill="none" stroke="#ffc247" stroke-width="13"/></symbol>
+    <symbol id="card" viewBox="0 0 400 240" aria-hidden="true"><rect x="6" y="6" width="388" height="228" rx="26" fill="#fff"/><path d="M6 48V32Q6 6 32 6H368Q394 6 394 32V48Z" fill="currentColor"/><path d="M6 212C130 226 270 226 394 212Q392 234 368 234H32Q8 234 6 212Z" fill="#000" opacity=".17"/><path d="M24 30Q26 20 38 20H76" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/><rect x="24" y="66" width="130" height="134" rx="18" fill="#0b0d14"/><g transform="translate(32 78) scale(.48)"><path fill="#ffd91a" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/><path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/><path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/><path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/><path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/><path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/><path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/><path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/></g><path d="M184 96H360M184 134H306" stroke="#b9bcc4" stroke-width="18" stroke-linecap="round"/><rect x="172" y="162" width="64" height="38" rx="9" fill="#ffc247"/><path d="M193 162V200M215 162V200" stroke="#000" stroke-width="4" opacity=".25"/></symbol>
+    <symbol id="bulb" viewBox="0 0 120 126" aria-hidden="true"><path d="M60 12V5M27 23L21 17M93 23L99 17M12 55H5M108 55H115" stroke="#ffd91a" stroke-width="7" stroke-linecap="round"/><path d="M60 22C82 22 97 37 97 57C97 76 80 82 77 98H43C40 82 23 76 23 57C23 37 38 22 60 22Z" fill="#ffd91a"/><path d="M97 57C97 76 80 82 77 98H43C41 89 36 84 31 78C62 90 88 80 97 57Z" fill="#000" opacity=".13"/><path d="M51 96V70L46 60L55 66L60 58L65 66L74 60L69 70V96" fill="none" stroke="#ff8a1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 53C37 42 44 35 54 33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/><path d="M46 98H74V112Q74 122 60 122Q46 122 46 112Z" fill="#7d8798"/><path d="M45 101H75M47 112H73" stroke="#b9bcc4" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="offBulb" viewBox="0 0 120 126" aria-hidden="true"><path d="M60 22C82 22 97 37 97 57C97 76 80 82 77 98H43C40 82 23 76 23 57C23 37 38 22 60 22Z" fill="#5b616e"/><path d="M97 57C97 76 80 82 77 98H43C41 89 36 84 31 78C62 90 88 80 97 57Z" fill="#000" opacity=".13"/><path d="M51 96V70L46 60L55 66L60 58L65 66L74 60L69 70V96" fill="none" stroke="#24262d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 53C37 42 44 35 54 33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".4"/><path d="M46 98H74V112Q74 122 60 122Q46 122 46 112Z" fill="#7d8798"/><path d="M45 101H75M47 112H73" stroke="#b9bcc4" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="check" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#4fdc6b"/><path d="M29 52L44 67L72 35" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="switchOn" viewBox="0 0 100 140" aria-hidden="true"><rect x="5" y="5" width="90" height="130" rx="18" fill="#fff"/><path d="M5 112C35 121 65 121 95 112V117Q95 135 77 135H23Q5 135 5 117Z" fill="#000" opacity=".17"/><circle cx="50" cy="17" r="4" fill="#b9bcc4"/><circle cx="50" cy="123" r="4" fill="#7d8798"/><rect x="28" y="30" width="44" height="80" rx="13" fill="#0b0d14"/><rect x="33" y="35" width="34" height="37" rx="9" fill="currentColor"/><path d="M33 61H67V63Q67 72 58 72H42Q33 72 33 63Z" fill="#000" opacity=".2"/><path d="M42 44H58" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="switchOff" viewBox="0 0 100 140" aria-hidden="true"><rect x="5" y="5" width="90" height="130" rx="18" fill="#fff"/><path d="M5 112C35 121 65 121 95 112V117Q95 135 77 135H23Q5 135 5 117Z" fill="#000" opacity=".17"/><circle cx="50" cy="17" r="4" fill="#b9bcc4"/><circle cx="50" cy="123" r="4" fill="#7d8798"/><rect x="28" y="30" width="44" height="80" rx="13" fill="#0b0d14"/><rect x="33" y="68" width="34" height="37" rx="9" fill="#7d8798"/><path d="M33 94H67V96Q67 105 58 105H42Q33 105 33 96Z" fill="#000" opacity=".25"/><path d="M42 77H58" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a logical operator?">
+
+  <section id="card-1" class="card">
+    <h1>Can the duck enter the club?</h1>
+    <svg class="scene" viewBox="0 0 400 280" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-6" y="50" width="218" height="218"/></g><g class="before"><use href="#door" x="200" y="0" width="200" height="270"/></g><g class="after"><use href="#openDoor" x="200" y="0" width="200" height="270"/><use href="#check" x="294" y="98" width="69" height="69"/></g>
+    </svg>
+    <div class="things">
+      <button class="thing" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#key" x="0" y="0" width="100" height="100"/></svg><b>Key</b></button>
+      <button class="thing" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#card" x="0" y="0" width="100" height="100"/></svg><b>Card</b></button>
+    </div>
+    <p aria-live="polite">Tap the key and card</p>
+  </section>
+
+  <section id="card-2" class="card">
+    <h2>AND = both conditions must be true</h2>
+    <div class="things">
+      <button class="thing" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#switchOff" x="0" y="0" width="100" height="100"/><use href="#switchOn" x="0" y="0" width="100" height="100"/></svg><b>Key</b></button>
+      <button class="thing" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#switchOff" x="0" y="0" width="100" height="100"/><use href="#switchOn" x="0" y="0" width="100" height="100"/></svg><b>Card</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 350" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-6" y="50" width="218" height="218"/></g><g class="before"><use href="#door" x="200" y="0" width="200" height="270"/></g><g class="after"><use href="#openDoor" x="200" y="0" width="200" height="270"/><use href="#check" x="294" y="98" width="69" height="69"/></g><text class="number-word white" x="200" y="335" font-size="54" translate="no">key &amp;&amp; card</text>
+    </svg>
+    <button>Try</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3" class="card">
+    <h2>OR = at least one must be true</h2>
+    <div class="things">
+      <button class="thing" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#key" x="0" y="0" width="100" height="100"/></svg><b>Key</b></button>
+      <button class="thing" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#card" x="0" y="0" width="100" height="100"/></svg><b>Card</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 350" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-6" y="50" width="218" height="218"/></g><g class="before"><use href="#door" x="200" y="0" width="200" height="270"/></g><g class="after"><use href="#openDoor" x="200" y="0" width="200" height="270"/><use href="#check" x="294" y="98" width="69" height="69"/></g><text class="number-word white" x="200" y="335" font-size="54" translate="no">key || card</text>
+    </svg>
+    <p aria-live="polite">Try either one</p>
+  </section>
+
+  <section id="card-4" class="card">
+    <h2>NOT = flip true and false</h2>
+    <svg class="scene" viewBox="0 0 400 226" aria-hidden="true">
+      <g class="before"><g class="hopper"><use href="#duck" x="0" y="40" width="177" height="177"/></g><use href="#offBulb" x="180" y="59" width="135" height="135"/><use href="#switchOff" x="320" y="89" width="75" height="75"/></g><g class="value v0"><text class="number-word white" x="200" y="46" font-size="49" translate="no">!true → false</text><g class="hopper"><use href="#duck" x="0" y="40" width="177" height="177"/></g><use href="#offBulb" x="180" y="59" width="135" height="135"/><use href="#switchOff" x="320" y="89" width="75" height="75"/></g><g class="value v1"><text class="number-word white" x="200" y="46" font-size="49" translate="no">!false → true</text><g class="hopper"><use href="#duck" x="0" y="40" width="177" height="177"/></g><use href="#bulb" x="180" y="59" width="135" height="135"/><use href="#switchOn" x="320" y="89" width="75" height="75"/></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">true</button>
+      <button data-side="1" aria-pressed="false">false</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>True AND false gives what?</h2>
+    <pre translate="no"><code>true &amp;&amp; false</code></pre>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="23" width="260" height="255.7"/></g></g>
+      <use href="#box-front"/><text class="number-word ink" x="203" y="323" font-size="42" translate="no">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button data-feedback="Nope. Both must be true.">True</button>
+      <button id="right-answer" data-feedback="Right! One condition is false.">False</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#bulb" x="161" y="276" width="83" height="64"/>
+    </svg>
+    <h2>Logical operators combine or reverse conditions</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../parameter/index.html">Next: What is a parameter?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

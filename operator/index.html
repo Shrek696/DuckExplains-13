@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck has two coins
+  5. Card 2        Operator = performs an action on values
+  6. Card 3        What do these symbols do?
+  7. Card 4        Multiply or divide?
+  8. Card 5        Which symbol multiplies numbers in JavaScript?
+  9. Card 6        Operator = performs an action on values
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is an operator? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is an operator?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+
+    <symbol id="coin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#e09a00"/><circle cx="50" cy="48" r="43" fill="#ffd91a"/><circle cx="50" cy="48" r="33" fill="none" stroke="#e09a00" stroke-width="4"/><path d="M50 27L56 41L71 42L60 52L64 67L50 59L36 67L40 52L29 42L44 41Z" fill="#e09a00" stroke="#e09a00" stroke-width="4" stroke-linejoin="round"/><path d="M15 40C18 27 26 18 37 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="plus" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 17V83M17 50H83" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol>
+    <symbol id="minus" viewBox="0 0 100 100" aria-hidden="true"><path d="M17 50H83" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol>
+    <symbol id="times" viewBox="0 0 100 100" aria-hidden="true"><path d="M25 25L75 75M75 25L25 75" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is an operator?">
+
+  <section id="card-1" class="card">
+    <h1>The duck has two coins</h1>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#coin" x="0" y="0" width="100" height="100"/></svg><b><span class="sr">Coin 1</span></b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#coin" x="0" y="0" width="100" height="100"/></svg><b><span class="sr">Coin 2</span></b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#coin" x="0" y="0" width="100" height="100"/></svg><b><span class="sr">Coin 3</span></b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 248" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="32" y="-55" width="315" height="315"/></g><use href="#coin" x="25.0" y="157" width="70" height="70"/><use href="#coin" x="95.0" y="157" width="70" height="70"/><use href="#coin" x="165.0" y="157" width="70" height="70" class="drop"/><use href="#coin" x="235.0" y="157" width="70" height="70" class="drop"/><use href="#coin" x="305.0" y="157" width="70" height="70" class="drop"/>
+    </svg>
+    <p aria-live="polite">Tap three coins</p>
+  </section>
+
+  <section id="card-2" class="card">
+    <h2>Operator = performs an action on values</h2>
+    <svg class="scene" viewBox="0 0 400 300" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="0" y="0" width="205" height="205"/></g><use href="#coin" x="237.0" y="35" width="58" height="58"/><use href="#coin" x="295.0" y="35" width="58" height="58"/><use href="#coin" x="208.0" y="99" width="58" height="58"/><use href="#coin" x="266.0" y="99" width="58" height="58"/><use href="#coin" x="324.0" y="99" width="58" height="58"/><g class="before"><text class="number-word white" x="135" y="275" font-size="74" translate="no">2</text><text class="number-word white" x="265" y="275" font-size="74" translate="no">3</text></g><g class="after"><text class="number-word white" x="200" y="275" font-size="60" translate="no">2 <tspan fill="#619bff">+</tspan> 3 = 5</text></g>
+    </svg>
+    <button>Add</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3" class="card">
+    <h2>What do these symbols do?</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#plus" x="0" y="0" width="100" height="100"/></svg><b>+</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#minus" x="0" y="0" width="100" height="100"/></svg><b>-</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#times" x="0" y="0" width="100" height="100"/></svg><b>*</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 265" aria-hidden="true">
+      <g class="before"><g class="hopper"><use href="#duck" x="80" y="10" width="240" height="240"/></g><use href="#coin" x="37.5" y="184" width="65" height="65"/><use href="#coin" x="102.5" y="184" width="65" height="65"/><use href="#coin" x="167.5" y="184" width="65" height="65"/><use href="#coin" x="232.5" y="184" width="65" height="65"/><use href="#coin" x="297.5" y="184" width="65" height="65"/></g><g class="value v0"><text class="number-word white" x="200" y="68" font-size="60" translate="no">5 + 2 = 7</text><use href="#coin" x="37.5" y="104" width="65" height="65"/><use href="#coin" x="102.5" y="104" width="65" height="65"/><use href="#coin" x="167.5" y="104" width="65" height="65"/><use href="#coin" x="232.5" y="104" width="65" height="65"/><use href="#coin" x="297.5" y="104" width="65" height="65"/><use href="#coin" x="135.0" y="174" width="65" height="65" class="arrive"/><use href="#coin" x="200.0" y="174" width="65" height="65" class="arrive"/></g><g class="value v1"><text class="number-word white" x="200" y="68" font-size="60" translate="no">5 - 2 = 3</text><use href="#coin" x="37.5" y="108" width="65" height="65"/><use href="#coin" x="102.5" y="108" width="65" height="65"/><use href="#coin" x="167.5" y="108" width="65" height="65"/><use href="#coin" x="232.5" y="108" width="65" height="65" class="leave"/><use href="#coin" x="297.5" y="108" width="65" height="65" class="leave"/></g><g class="value v2"><text class="number-word white" x="200" y="68" font-size="60" translate="no">5 * 2 = 10</text><use href="#coin" x="37.5" y="104" width="65" height="65"/><use href="#coin" x="102.5" y="104" width="65" height="65"/><use href="#coin" x="167.5" y="104" width="65" height="65"/><use href="#coin" x="232.5" y="104" width="65" height="65"/><use href="#coin" x="297.5" y="104" width="65" height="65"/><use href="#coin" x="37.5" y="174" width="65" height="65" class="arrive"/><use href="#coin" x="102.5" y="174" width="65" height="65" class="arrive"/><use href="#coin" x="167.5" y="174" width="65" height="65" class="arrive"/><use href="#coin" x="232.5" y="174" width="65" height="65" class="arrive"/><use href="#coin" x="297.5" y="174" width="65" height="65" class="arrive"/></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4" class="card">
+    <h2>Multiply or divide?</h2>
+    <svg class="scene" viewBox="0 0 400 204" aria-hidden="true">
+      <g class="before"><g class="hopper"><use href="#duck" x="12" y="-10" width="200" height="200"/></g><use href="#times" x="210" y="62" width="81" height="81"/><text class="number-word " x="336" y="137" font-size="94" translate="no">/</text></g><g class="value v0"><text class="number-word white" x="200" y="68" font-size="60" translate="no">3 * 2 = 6</text><g class="a"><rect x="11" y="106" width="114" height="73" rx="18" fill="#24262d"/><use href="#coin" x="14.0" y="115" width="54" height="54"/><use href="#coin" x="68.0" y="115" width="54" height="54"/></g><g class="b"><rect x="143" y="106" width="114" height="73" rx="18" fill="#24262d"/><use href="#coin" x="146.0" y="115" width="54" height="54"/><use href="#coin" x="200.0" y="115" width="54" height="54"/></g><g class="c"><rect x="275" y="106" width="114" height="73" rx="18" fill="#24262d"/><use href="#coin" x="278.0" y="115" width="54" height="54"/><use href="#coin" x="332.0" y="115" width="54" height="54"/></g></g><g class="value v1"><text class="number-word white" x="200" y="68" font-size="60" translate="no">6 / 2 = 3</text><g class="left"><rect x="11" y="106" width="168" height="73" rx="18" fill="#24262d"/><use href="#coin" x="14.0" y="115" width="54" height="54"/><use href="#coin" x="68.0" y="115" width="54" height="54"/><use href="#coin" x="122.0" y="115" width="54" height="54"/></g><g class="right"><rect x="221" y="106" width="168" height="73" rx="18" fill="#24262d"/><use href="#coin" x="224.0" y="115" width="54" height="54"/><use href="#coin" x="278.0" y="115" width="54" height="54"/><use href="#coin" x="332.0" y="115" width="54" height="54"/></g></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Multiply</button>
+      <button data-side="1" aria-pressed="false">Divide</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Which symbol multiplies numbers in JavaScript?</h2>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="23" width="260" height="255.7"/></g></g>
+      <use href="#box-front"/><text class="number-word ink" x="203" y="323" font-size="42" translate="no">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="right-answer" data-feedback="Right! The star multiplies.">*</button>
+      <button data-feedback="Nope. Plus adds numbers.">+</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#plus" x="161" y="276" width="83" height="64"/>
+    </svg>
+    <h2>Operator = performs an action on values</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../comparison/index.html">Next: What is a comparison?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

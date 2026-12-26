@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck wants different food
+  5. Card 2        Parameter = a named input for code
+  6. Card 3        What should the duck order?
+  7. Card 4        Parameter or argument?
+  8. Card 5        Which one is the parameter?
+  9. Card 6        Parameter = a function's named input
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a parameter? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a parameter?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+
+    <symbol id="burger" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 72H90V80Q90 94 76 94H24Q10 94 10 80Z" fill="#cf8a48"/><path d="M10 80Q50 90 90 80Q90 94 76 94H24Q10 94 10 80Z" fill="#000" opacity=".17"/><rect x="6" y="59" width="88" height="17" rx="8.5" fill="#8f4a1c"/><path d="M10 55H90L74 60L62 71L49 60Z" fill="#ffd91a"/><path d="M9 52Q16 60 23 52T37 52T51 52T65 52T79 52T91 52" fill="none" stroke="#4fdc6b" stroke-width="10" stroke-linecap="round"/><path d="M8 46C8 20 27 7 50 7C73 7 92 20 92 46Q92 49 88 49H12Q8 49 8 46Z" fill="#cf8a48"/><path d="M8.5 38Q50 48 91.5 38Q92 42 92 46Q92 49 88 49H12Q8 49 8 46Q8 42 8.5 38Z" fill="#000" opacity=".13"/><path d="M41 19L46 17M58 25L63 26M72 21L76 24M46 32L51 31M72 35L76 34" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 33C21 24 26 19 32 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="fries" viewBox="0 0 100 100" aria-hidden="true"><path d="M24 60L17 22M36 58L33 10M49 58L51 18M61 58L67 8M75 60L84 24" stroke="#ffd91a" stroke-width="12" stroke-linecap="square"/><path d="M42 58L43 26M57 58L58 30" stroke="#ffb92e" stroke-width="9" stroke-linecap="square"/><path d="M12 42Q50 66 88 42L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#ff4438"/><path d="M18 78Q50 88 82 78L79 91Q78 96 72 96H28Q22 96 21 91Z" fill="#000" opacity=".17"/></symbol>
+    <symbol id="pizza" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#cf8a48"/><circle cx="50" cy="50" r="38" fill="#ffd91a"/><circle cx="34" cy="31" r="8" fill="#ff4438"/><circle cx="24" cy="53" r="8" fill="#ff4438"/><circle cx="40" cy="72" r="8" fill="#ff4438"/><circle cx="64" cy="28" r="8" fill="#ff4438"/><circle cx="76" cy="50" r="8" fill="#ff4438"/><circle cx="61" cy="71" r="8" fill="#ff4438"/><path d="M3.7 58A47 47 0 0 0 96.3 58C82 90 18 90 3.7 58Z" fill="#000" opacity=".13"/><path d="M13 34C18 22 27 14 38 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/></symbol>
+    <symbol id="machine" viewBox="0 0 220 260" aria-hidden="true"><path d="M54 8H166L146 50H74Z" fill="#b9bcc4"/><path d="M50 4H170L164 18H56Z" fill="#fff"/><path d="M36 240V254M184 240V254" stroke="#7d8798" stroke-width="22" stroke-linecap="round"/><rect x="12" y="42" width="196" height="206" rx="24" fill="#ff4438"/><path d="M12 216C70 232 150 232 208 216V224Q208 248 184 248H36Q12 248 12 224Z" fill="#000" opacity=".17"/><path d="M28 84V72Q28 58 42 58H66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/><rect x="42" y="74" width="104" height="66" rx="14" fill="#fff"/><circle cx="177" cy="90" r="14" fill="#4fdc6b"/><circle cx="177" cy="126" r="14" fill="currentColor"/><rect x="42" y="158" width="148" height="70" rx="14" fill="#0b0d14"/><path d="M34 226H198" stroke="#fff" stroke-width="12" stroke-linecap="round"/></symbol>
+    <symbol id="input" viewBox="0 0 120 100" aria-hidden="true"><path d="M72 10H98Q112 10 112 24V76Q112 90 98 90H72" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 50H78M54 26L78 50L54 74" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is a parameter?">
+
+  <section id="card-1" class="card">
+    <h1>The duck wants different food</h1>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burger" x="0" y="0" width="100" height="100"/></svg><b>Burger</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fries" x="0" y="0" width="100" height="100"/></svg><b>Fries</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pizza" x="0" y="0" width="100" height="100"/></svg><b>Pizza</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 264" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-10" y="52" width="209" height="209"/></g><use href="#machine" x="180" y="0" width="220" height="260"/><g class="before"></g><g class="value v0"><use href="#burger" x="250" y="151" width="87" height="87" class="meal"/></g><g class="value v1"><use href="#fries" x="250" y="151" width="87" height="87" class="meal"/></g><g class="value v2"><use href="#pizza" x="250" y="151" width="87" height="87" class="meal"/></g>
+    </svg>
+    <p aria-live="polite">Tap a meal</p>
+  </section>
+
+  <section id="card-2" class="card">
+    <h2>Parameter = a named input for code</h2>
+    <pre translate="no"><code>function order(<mark>food</mark>) {
+  serve(food)
+}</code></pre>
+    <svg class="scene" viewBox="0 0 400 262" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-10" y="52" width="209" height="209"/></g><use href="#machine" x="180" y="0" width="220" height="260"/><g class="before"></g><g class="after"><text class="number-word ink" x="274" y="119" font-size="38" translate="no">food</text></g>
+    </svg>
+    <button>Order</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3" class="card">
+    <h2>What should the duck order?</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#burger" x="0" y="0" width="100" height="100"/></svg><b>Burger</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fries" x="0" y="0" width="100" height="100"/></svg><b>Fries</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pizza" x="0" y="0" width="100" height="100"/></svg><b>Pizza</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 338" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="-10" y="52" width="209" height="209"/></g><use href="#machine" x="180" y="0" width="220" height="260"/><g class="before"><text class="number-word ink" x="274" y="119" font-size="38" translate="no">food</text></g><g class="value v0"><text class="number-word white" x="200" y="320" font-size="48" translate="no">order("Burger")</text><use href="#burger" x="248" y="-38" width="75" height="75" class="input"/><use href="#burger" x="250" y="151" width="87" height="87" class="meal"/></g><g class="value v1"><text class="number-word white" x="200" y="320" font-size="48" translate="no">order("Fries")</text><use href="#fries" x="248" y="-38" width="75" height="75" class="input"/><use href="#fries" x="250" y="151" width="87" height="87" class="meal"/></g><g class="value v2"><text class="number-word white" x="200" y="320" font-size="48" translate="no">order("Pizza")</text><use href="#pizza" x="248" y="-38" width="75" height="75" class="input"/><use href="#pizza" x="250" y="151" width="87" height="87" class="meal"/></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4" class="card">
+    <h2>Parameter or argument?</h2>
+    <svg class="scene" viewBox="0 0 400 225" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="8" y="50" width="161" height="161"/></g><use href="#input" x="148" y="127" width="64" height="64"/><rect x="227" y="121" width="157" height="76" rx="14" fill="#24262d" stroke="currentColor" stroke-width="4"/><text class="number-word " x="305" y="109" font-size="33" translate="no">food</text><g class="before"></g><g class="value v0"><text class="number-word white" x="200" y="49" font-size="39" translate="no">function order(<tspan fill="#ff80bd">food</tspan>)</text></g><g class="value v1"><text class="number-word white" x="200" y="49" font-size="46" translate="no">order(<tspan fill="#ff80bd">"Pizza"</tspan>)</text><g class="send"><text class="number-word white" x="306" y="173" font-size="43" translate="no">"Pizza"</text></g></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Parameter</button>
+      <button data-side="1" aria-pressed="false">Argument</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Which one is the parameter?</h2>
+    <pre translate="no"><code>function order(food) {
+  serve(food)
+}</code></pre>
+    <svg class="scene" viewBox="0 10 400 376" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="23" width="260" height="255.7"/></g></g>
+      <use href="#box-front"/><text class="number-word ink" x="203" y="323" font-size="42" translate="no">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="right-answer" data-feedback="Right! That's the input's name.">food</button>
+      <button data-feedback="Nope. That's the function's name.">order</button>
+    </div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#burger" x="161" y="276" width="83" height="64"/>
+    </svg>
+    <h2>Parameter = a function's named input</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../return/index.html">Next: What does return mean?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
