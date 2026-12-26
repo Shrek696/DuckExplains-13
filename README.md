@@ -104,6 +104,7 @@ In any modern browser. Nothing to download.
 - [Part 12](https://shrek696.github.io/DuckExplains-12/): strings, integers,
   booleans, objects and bugs
 - [Part 14](https://shrek696.github.io/DuckExplains-14/): how programs remember things
+- [Part 15](https://shrek696.github.io/DuckExplains-15/): how programming languages work
 
 ---
 
