@@ -103,6 +103,7 @@ In any modern browser. Nothing to download.
   loops, if statements and arrays
 - [Part 12](https://shrek696.github.io/DuckExplains-12/): strings, integers,
   booleans, objects and bugs
+- [Part 14](https://shrek696.github.io/DuckExplains-14/): how programs remember things
 
 ---
 
